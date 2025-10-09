@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: BlocProvider(
-        create: (context) => MapBloc(),
+        create: (context) => MapBloc(repository),
         child: const MapPage(),
       ),
     );
