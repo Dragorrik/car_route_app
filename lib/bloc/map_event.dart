@@ -1,10 +1,10 @@
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:latlong2/latlong.dart';
 
 abstract class MapEvent {}
 
-class MapTapped extends MapEvent {
-  final LatLng position;
-  MapTapped(this.position);
+class MapPointSelected extends MapEvent {
+  final LatLng point;
+  MapPointSelected(this.point);
 }
 
-class ClearMap extends MapEvent {}
+class ResetMap extends MapEvent {}
