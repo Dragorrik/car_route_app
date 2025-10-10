@@ -11,6 +11,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<ResetMap>((event, emit) => emit(const MapState()));
   }
 
+  // Handling point selection
   Future<void> _onPointSelected(MapPointSelected event, Emitter<MapState> emit) async {
     if (state.origin == null) {
       emit(state.copyWith(origin: event.point));

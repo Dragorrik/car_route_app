@@ -1,3 +1,6 @@
+import 'package:car_route_app/core/constants/app_assets.dart';
+import 'package:car_route_app/core/constants/app_colours.dart';
+import 'package:car_route_app/core/constants/app_strings.dart';
 import 'package:car_route_app/pages/map_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
@@ -15,6 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    // Navigate to MapScreen
     Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
@@ -29,18 +33,20 @@ class _SplashScreenState extends State<SplashScreen> {
     final lottieSize = size.width * 0.8;
 
     return Scaffold(
-      backgroundColor: Color(0xFFFFFDFF),
+      backgroundColor: AppColours.splashBackground,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Logo Animation
             Lottie.asset(
-              'assets/lottie/automobile.json',
+              AppAssets.lottieLogo,
               width: lottieSize,
               height: lottieSize,
               fit: BoxFit.contain,
             ),
             const SizedBox(height: 30),
+            // Animated Text
             DefaultTextStyle(
               style: const TextStyle(
                 fontSize: 24.0,
@@ -49,9 +55,9 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               child: AnimatedTextKit(
                 animatedTexts: [
-                  TyperAnimatedText('Loading...'),
-                  TyperAnimatedText('Calculating the fastest route...'),
-                  TyperAnimatedText('Almost there...'),
+                  TyperAnimatedText(AppStrings.splashTextOne),
+                  TyperAnimatedText(AppStrings.splashTextTwo),
+                  TyperAnimatedText(AppStrings.splashTextThree),
                 ],
                 pause: const Duration(milliseconds: 100),
                 isRepeatingAnimation: false,
